@@ -1,0 +1,24 @@
+# -*- t-utils-ts-parse-tree -*-
+(source_file<1,129> (comment[1,20]@{% -*- matlab-ts -*-}@) \n[20,22]
+ (function_definition<22,128> function[22,30]
+  (function_output<31,35> (identifier[31,33]@{HG}@) =[34,35])
+  name: (identifier[36,69]@{electric_indent_matrix_nonnumeric}@)
+  (function_arguments<69,72> ([69,70] arguments: (identifier[70,71]@{s}@) )[71,72])
+  \n[72,73]
+  (block<77,125>
+   (assignment<77,123> left: (identifier[77,79]@{HG}@) =[80,81]
+    right: 
+     (matrix<82,123> [[82,83]
+      (row<84,97>
+       (field_expression<84,89> object: (identifier[84,85]@{s}@) .[85,86] field: (identifier[86,87]@{a}@) .[87,88] (identifier[88,89]@{x}@))
+       ,[89,90]
+       (field_expression<92,97> object: (identifier[92,93]@{s}@) .[93,94] field: (identifier[94,95]@{a}@) .[95,96] (identifier[96,97]@{y}@)))
+      (line_continuation[99,103]@{...\n}@)
+      (row<108,122>
+       (field_expression<108,114> object: (identifier[108,109]@{s}@) .[109,110] field: (identifier[110,112]@{bb}@) .[112,113] (identifier[113,114]@{x}@))
+       ,[114,115]
+       (field_expression<116,122> object: (identifier[116,117]@{s}@) .[117,118] field: (identifier[118,120]@{bb}@) .[120,121] (identifier[121,122]@{y}@)))
+      ][122,123]))
+   ;[123,124] \n[124,125])
+  end[125,128])
+ \n[128,129])

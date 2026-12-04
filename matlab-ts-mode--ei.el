@@ -1,6 +1,6 @@
 ;; matlab-ts-mode--ei.el --- MATLAB electric indent -*- lexical-binding: t -*-
 
-;; Version: 8.2.2
+;; Version: 8.2.3
 ;; URL: https://github.com/mathworks/Emacs-MATLAB-Mode
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;
@@ -423,9 +423,9 @@ and binary literals), unary operators, commas, and semicolons.
 Expression-forming characters such as brackets, quotes, and `@'
 indicate non-numeric content.")
 
-(defconst matlab-ts-mode--ei-numeric-entry-re
-  "[a-zA-Z0-9][a-zA-Z0-9_.]*"
-  "Regexp matching a single numeric entry word token in a matrix row.
+(defconst matlab-ts-mode--ei-m-matrix-element-re
+  "\\(?:[0-9][a-zA-Z0-9_.]*\\|[a-zA-Z][a-zA-Z0-9_]*\\)"
+  "Regexp matching a single numeric or identifer element in a matrix row.
 Matches alphanumeric tokens with dots and underscores.  Exponent
 signs (e.g. the + in 1.23e+5 or the - in 5.0d-15) are extended by
 the scanning loop in `matlab-ts-mode--ei-classify-matrix' after the
@@ -602,7 +602,7 @@ which uses tree-sitter children nodes to determine
                                    (or (= (point) scan-start)
                                        (memq (char-before) '(?\s ?\t ?, ?\; ?\[))))
                               (forward-char)
-                              (if (looking-at matlab-ts-mode--ei-numeric-entry-re)
+                              (if (looking-at matlab-ts-mode--ei-m-matrix-element-re)
                                   (progn
                                     (goto-char (match-end 0))
                                     ;; Extend for exponent sign: e.g. 1.23e+5, 5.0d-15
@@ -619,7 +619,7 @@ which uses tree-sitter children nodes to determine
                              ((memq ch '(?+ ?-))
                               (setq is-numeric nil))
                              ;; Word token without unary prefix
-                             ((looking-at matlab-ts-mode--ei-numeric-entry-re)
+                             ((looking-at matlab-ts-mode--ei-m-matrix-element-re)
                               (goto-char (match-end 0))
                               ;; Extend for exponent sign: e.g. 1.23e+5, 5.0d-15
                               (when (and (memq (char-before) '(?e ?E ?d ?D))

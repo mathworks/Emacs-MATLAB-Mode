@@ -3,6 +3,16 @@
 
 # Copyright (C) 2025-2026 Free Software Foundation, Inc.
 
+* Release 8.2.3 Dec-4-2026
+
+Fix bug indenting matrices containing struct elements. For example, in the following matrix spaces
+where inserted after the "." characters and now that does not occur.
+
+#+begin_src matlab
+  m = [ s.a.x,  s.a.y; ...
+       s.b1.x, s.b1.y];
+#+end_src
+
 * Release 8.2.2 Sep-21-2026
 
 Update build instructions for the Mac tree-sitter-matlab grammar to leverage @loader_path.
